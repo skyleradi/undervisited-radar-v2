@@ -5,6 +5,9 @@ For every ``*.in`` snapshot in ``$MAKEFUN_INPUT_DIR`` (default ``/input``),
 score each eligible game with a fixed 7-feature logistic regression and write
 ``<id>.out`` holding ``{"ranked": [...]}`` to ``$MAKEFUN_OUTPUT_DIR``
 (default ``/output``).
+
+Note: picks score ``1/log2(rank+1)``, so precision at the head matters more
+than list length.
 """
 
 import json
